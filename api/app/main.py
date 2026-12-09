@@ -63,8 +63,6 @@ async def _wait_for_dependencies() -> None:
     from motor.motor_asyncio import AsyncIOMotorClient
     from qdrant_client import QdrantClient
 
-import utils.transport
-import utils.session
     mongo_client = AsyncIOMotorClient(settings.mongodb_uri)
     qdrant_parsed = urlparse(settings.qdrant_url)
     qdrant_client = QdrantClient(host=qdrant_parsed.hostname or "qdrant", port=qdrant_parsed.port or 6333)
